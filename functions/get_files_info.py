@@ -1,7 +1,7 @@
 import os
 from google.genai import types
 
-def get_files_info(working_directory: str, directory:str) -> str:
+def get_files_info(working_directory: str, directory=".") -> str:
   working_path = os.path.abspath(working_directory)
   working_dir_contents = os.listdir(working_path)
   working_dir_contents.append(".")
