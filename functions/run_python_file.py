@@ -20,11 +20,11 @@ def run_python_file(working_directory: str, file_path: str) -> str:
 
   try:
     result = subprocess.run(
-        ["python", file_path],
-        cwd=working_path,
-        capture_output=True,
-        text=True,
-        timeout=30
+      ["python", file_path],
+      cwd=working_path,
+      capture_output=True,
+      text=True,
+      timeout=30
     )
 
     output: list[str] = []
@@ -43,16 +43,16 @@ def run_python_file(working_directory: str, file_path: str) -> str:
 
 
 schema_run_python_file = types.FunctionDeclaration(
-    name="run_python_file",
-    description="Executes a Python 3 file within the working directory and returns the output from the interpreter.",
-    parameters=types.Schema(
-        type=types.Type.OBJECT,
-        properties={
-            "file_path": types.Schema(
-                type=types.Type.STRING,
-                description="Path to the Python file to execute, relative to the working directory.",
-            ),
-        },
-        required=["file_path"],
-    ),
+  name="run_python_file",
+  description="Executes a Python 3 file within the working directory and returns the output from the interpreter.",
+  parameters=types.Schema(
+    type=types.Type.OBJECT,
+    properties={
+      "file_path": types.Schema(
+        type=types.Type.STRING,
+        description="Path to the Python file to execute, relative to the working directory.",
+      ),
+    },
+    required=["file_path"],
+  ),
 )
